@@ -1,0 +1,46 @@
+import { useState } from "react";
+
+export default function Home() {
+  const [messages, setMessages] = useState([]);
+  const [input, setInput] = useState("");
+
+  async function sendMessage(e) {
+    e.preventDefault();
+    if (!input.trim()) return;
+
+    const userMessage = { role: "user", content: input };
+    setMessages([...messages, userMessage]);
+    setInput("");
+
+    const res = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: [...messages, userMessage] }),
+    });
+
+    const data = await res.json();
+    const botMessage = { role: "assistant", content: data.reply };
+    setMessages([...messages, userMessage, botMessage]);
+  }
+
+  return (
+    <div style={{ maxWidth: "600px", margin: "0 auto", padding: "20px" }}>
+      <h1>My AI Chat</h1>
+      <div style={{ border: "1px solid #ddd", padding: "10px", height: "400px", overflowY: "auto" }}>
+        {messages.map((m, i) => (
+          <div key={i} style={{ margin: "5px 0" }}>
+            <b>{m.role === "user" ? "Bạn" : "AI"}:</b> {m.content}
+          </div>
+        ))}
+      </div>
+      <form onSubmit={sendMessage} style={{ marginTop: "10px" }}>
+        <input
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          style={{ width: "80%", padding: "8px" }}
+        />
+        <button type="submit" style={{ padding: "8px 12px" }}>Gửi</button>
+      </form>
+    </div>
+  );
+}

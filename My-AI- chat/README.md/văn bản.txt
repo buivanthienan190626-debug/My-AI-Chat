@@ -1,0 +1,10 @@
+# My AI Chat
+
+Một ứng dụng chat AI đơn giản chạy trên Next.js + OpenRouter API.
+
+## Cách deploy
+1. Upload code này lên GitHub.
+2. Deploy bằng [Vercel](https://vercel.com).
+3. Thêm biến môi trường trong Vercel:
+   - `OPENROUTER_API_KEY` = API key từ openrouter.ai
+   - `OPENROUTER_MODEL` = meta-llama/llama-3.1-8b-instruct:free
